@@ -1,0 +1,5 @@
+# Default code owner
+* @azhar-zulkarnain
+
+# Protect GitHub configurations
+/.github/ @azhar-zulkarnain
