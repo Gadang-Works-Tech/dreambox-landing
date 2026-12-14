@@ -1,4 +1,4 @@
-# Dreambox Vision Corporate Website
+# Dreambox Vision Landing Website
 
 ## Setup
 
