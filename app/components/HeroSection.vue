@@ -70,5 +70,38 @@ watch(reducedMotion, updateProgress)
 </script>
 
 <template>
+  <section 
+  id="hero" 
+  ref="root" 
+  aria-labelledby="hero-heading" 
+  :data-vr="vrOn ? '' : undefined" 
+  style="--p: 0"
+  class="group relative isolate h-svh overflow-hidden"
+  >
+    <h1 id="hero-heading" class="sr-only">
+      {{ heading }}
+    </h1>
 
+    <!-- Glow -->
+    <div aria-hidden="true"
+      class="absolute top-[56%] left-1/2 -z-20 size-[62vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,#e11d2e55,transparent_65%)] opacity-60 blur-[30px] transition duration-700 group-data-vr:scale-125 group-data-vr:bg-[radial-gradient(circle,#e11d2e66,#00ffff2b_48%,transparent_68%)] group-data-vr:opacity-100" />
+
+    <!-- DREAM / BOX wordmark -->
+    <div aria-hidden="true"
+      class="pointer-events-none absolute top-[56%] left-1/2 -z-10 -translate-x-1/2 -translate-y-1/2 font-display + text-[min(27vw,48vh)] leading-[.8] font-black whitespace-nowrap select-none">
+      
+      <!-- includes group-data-vr to check the vr mode is active or not for text glowing effect -->
+      <!-- --p reads scrolling progress and text slides to left/right the text as user scroll down-->
+      <span
+        class="inline-block translate-x-[calc(var(--p)*-30vw)] text-transparent will-change-transform [-webkit-text-stroke:1.5px_#fff] [filter:drop-shadow(0_0_6px_#ffffff66)] transition-[filter] duration-500 group-data-vr:[filter:drop-shadow(0_0_4px_#ffffffe6)_drop-shadow(0_0_22px_#00ffff88)]">
+        {{ wordmark.outline }}
+      </span>
+
+      <span
+        class="inline-block translate-x-[calc(var(--p)*30vw)] text-brand will-change-transform transition-[color,text-shadow] duration-500 group-data-vr:text-white group-data-vr:[text-shadow:0_0_12px_#fff,0_0_40px_#00ffffcc,0_0_90px_#00ffff80]">
+        {{ wordmark.solid }}
+      </span>
+    </div>
+
+  </section>
 </template>
