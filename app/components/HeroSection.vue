@@ -28,6 +28,24 @@ const hint = computed(() => {
   return isTouch.value ? props.hints.touch : props.hints.idle
 })
 
+// hover (mouse), keyboard focus, or tap (touch / pen) puts the headset on
+function onPointerEnter(e: PointerEvent) {
+  if (e.pointerType === 'mouse') vrOn.value = true
+}
+
+function onPointerLeave(e: PointerEvent) {
+  if (e.pointerType === 'mouse') vrOn.value = false
+}
+
+function onClick(e: MouseEvent) {
+  const type = (e as PointerEvent).pointerType
+  if (type === 'touch' || type === 'pen') vrOn.value = !vrOn.value
+}
+
+function onFocus(e: FocusEvent) {
+  if ((e.target as HTMLElement).matches(':focus-visible')) vrOn.value = true
+}
+
 </script>
 
 <template>
