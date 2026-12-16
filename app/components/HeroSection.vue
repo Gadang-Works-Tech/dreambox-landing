@@ -76,7 +76,7 @@ watch(reducedMotion, updateProgress)
   aria-labelledby="hero-heading" 
   :data-vr="vrOn ? '' : undefined" 
   style="--p: 0"
-  class="group relative isolate h-svh overflow-hidden"
+  class="group relative isolate h-svh overflow-hidden [--wm:min(27vw,48vh)]"
   >
     <h1 id="hero-heading" class="sr-only">
       {{ heading }}
@@ -88,7 +88,7 @@ watch(reducedMotion, updateProgress)
 
     <!-- DREAM / BOX wordmark -->
     <div aria-hidden="true"
-      class="pointer-events-none absolute top-[56%] left-1/2 -z-10 -translate-x-1/2 -translate-y-1/2 font-display + text-[min(27vw,48vh)] leading-[.8] font-black whitespace-nowrap select-none">
+      class="pointer-events-none absolute top-[56%] left-1/2 -z-10 -translate-x-1/2 -translate-y-1/2 font-display text-[length:var(--wm)] leading-[.8] font-black whitespace-nowrap select-none">
       
       <!-- includes group-data-vr to check the vr mode is active or not for text glowing effect -->
       <!-- --p reads scrolling progress and text slides to left/right the text as user scroll down-->
@@ -101,6 +101,31 @@ watch(reducedMotion, updateProgress)
         class="inline-block translate-x-[calc(var(--p)*30vw)] text-brand will-change-transform transition-[color,text-shadow] duration-500 group-data-vr:text-white group-data-vr:[text-shadow:0_0_12px_#fff,0_0_40px_#00ffffcc,0_0_90px_#00ffff80]">
         {{ wordmark.solid }}
       </span>
+    </div>
+
+    <!-- Left / right call-outs -->
+    <div class="pointer-events-none absolute inset-x-[3.7vw] top-[65px] bottom-[calc(44%+var(--wm)*.3+2vh)] z-3 flex items-end justify-between gap-6">
+      <div class="hero-fade max-w-[280px] max-[860px]:max-w-[44vw]">
+        <p class="text-sm leading-normal font-bold tracking-[.04em] uppercase max-[860px]:text-xs">
+          <template v-for="(line, i) in left.lines" :key="line">
+            <br v-if="i">{{ line }}
+          </template>
+        </p>
+        <p class="mt-2 text-sm leading-[1.7] text-toned max-[860px]:text-xs">
+          {{ left.description }}
+        </p>
+      </div>
+
+      <div class="hero-fade max-w-[280px] text-right max-[860px]:max-w-[44vw]">
+        <p class="text-sm leading-normal font-bold tracking-[.04em] uppercase max-[860px]:text-xs">
+          <template v-for="(line, i) in right.lines" :key="line">
+            <br v-if="i">{{ line }}
+          </template>
+        </p>
+        <p class="mt-2 text-sm leading-[1.7] text-toned max-[860px]:text-xs">
+          {{ right.description }}
+        </p>
+      </div>
     </div>
 
   </section>
