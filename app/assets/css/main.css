@@ -41,3 +41,7 @@ html {
   --ui-border: var(--ui-color-neutral-900);
 }
 
+:root {
+  --ui-header-height: 65px;
+}
+
