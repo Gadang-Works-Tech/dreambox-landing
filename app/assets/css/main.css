@@ -38,3 +38,10 @@
   --ui-bg-accented: var(--ui-color-neutral-800);
   --ui-border: var(--ui-color-neutral-900);
 }
+
+/* hero elements fade out over the first ~45% of the first viewport of scroll.
+   `--p` (0..1) is set on the hero root by HeroSection.vue. */
+@utility hero-fade {
+  opacity: clamp(0, calc(1 - var(--p, 0) * 2.2), 1);
+}
+
