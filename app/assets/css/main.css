@@ -30,7 +30,7 @@
       background-position: 200% center;
     }
   }
-  
+
   --animate-sweep: sweep 0.7s ease-out;
 
   @keyframes sweep {
@@ -43,6 +43,14 @@
       opacity: 0;
     }
   }
+
+  --animate-blink: blink 1.6s infinite;
+
+  @keyframes blink {
+    50% {
+      opacity: 0.25;
+    }
+  }  
 }
 
 .dark {
