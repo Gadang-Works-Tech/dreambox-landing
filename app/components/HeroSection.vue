@@ -183,5 +183,18 @@ watch(reducedMotion, updateProgress)
       </NuxtLink>
     </div>
 
+    <div class="absolute right-[3.7vw] bottom-[5vh] z-3 hero-fade text-[11px] leading-[1.9] tracking-[.14em] text-toned uppercase">
+      <i class="mb-1 block size-1.5 animate-blink rounded-full bg-primary group-data-vr:bg-cyan motion-reduce:animate-none" />
+      <b class="block font-medium text-white">{{ status.label }}</b>
+      {{ status.description }}
+    </div>
+
+    <p
+      aria-live="polite"
+      class="pointer-events-none absolute bottom-[5vh] left-1/2 z-3 hero-fade -translate-x-1/2 text-[11px] tracking-[.3em] whitespace-nowrap text-white/55 uppercase max-[860px]:bottom-[calc(5vh+96px)]"
+    >
+      {{ hint }}
+    </p>
+
   </section>
 </template>
