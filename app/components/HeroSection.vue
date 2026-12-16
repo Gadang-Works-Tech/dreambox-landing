@@ -170,5 +170,18 @@ watch(reducedMotion, updateProgress)
       />
     </div>
 
+    <!-- CTA button and nav -->
+    <div class="absolute bottom-[5vh] left-[3.7vw] z-3 hero-fade">
+      <AppCtaButton :to="primaryCta.to">
+        {{ primaryCta.label }}
+      </AppCtaButton>
+      <NuxtLink
+        :to="secondaryCta.to"
+        class="mt-3.5 block text-xs text-[#ddd] transition-colors duration-200 hover:text-cyan focus-visible:text-cyan focus-visible:outline-none"
+      >
+        {{ secondaryCta.label }}
+      </NuxtLink>
+    </div>
+
   </section>
 </template>
