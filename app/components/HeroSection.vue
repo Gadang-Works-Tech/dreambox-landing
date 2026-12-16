@@ -128,5 +128,47 @@ watch(reducedMotion, updateProgress)
       </div>
     </div>
 
+    <!-- Person: hover / focus / tap reveals the VR version. -->
+    <div
+      role="button"
+      tabindex="0"
+      :aria-pressed="vrOn"
+      aria-label="Reveal the VR headset"
+      class="absolute bottom-[-3vh] left-1/2 z-1 w-[min(40vw,58vh)] -translate-x-1/2 translate-y-[calc(var(--p)*-10vh)] scale-[calc(1+var(--p)*.2)] cursor-pointer outline-none max-[860px]:w-[min(64vw,540px)]"
+      @pointerenter="onPointerEnter"
+      @pointerleave="onPointerLeave"
+      @click="onClick"
+      @focus="onFocus"
+      @blur="vrOn = false"
+    >
+      <div class="relative drop-shadow-[0_30px_60px_#000]">
+        <img
+          :src="figure.base"
+          alt=""
+          :width="figure.width"
+          :height="figure.height"
+          fetchpriority="high"
+          decoding="async"
+          class="block h-auto w-full"
+        >
+        <img
+          v-if="figure.vr"
+          :src="figure.vr"
+          alt=""
+          aria-hidden="true"
+          :width="figure.width"
+          :height="figure.height"
+          decoding="async"
+          class="absolute inset-0 size-full [clip-path:inset(0_0_100%_0)] transition-[clip-path] duration-700 ease-[cubic-bezier(.7,0,.2,1)] group-data-vr:[clip-path:inset(0)]"
+        >
+      </div>
+
+      <!-- cyan scan line that sweeps down when the headset goes on -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-x-[-5%] top-0 h-0.5 bg-linear-to-r from-transparent via-cyan to-transparent opacity-0 shadow-[0_0_18px_var(--color-cyan)] group-data-vr:animate-sweep"
+      />
+    </div>
+
   </section>
 </template>
