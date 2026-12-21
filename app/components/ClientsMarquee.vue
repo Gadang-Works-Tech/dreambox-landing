@@ -63,3 +63,41 @@ watch(reducedMotion, (value) => {
 
 })
 </script>
+
+<template>
+  <section
+    id="clients"
+    aria-labelledby="clients-title"
+    class="scroll-mt-20 pt-14 pb-20 text-center"
+  >
+    <h2
+      id="clients-title"
+      class="mb-8 text-[11px] font-normal tracking-[.22em] text-[#ddd] uppercase"
+    >
+      {{ title }}
+    </h2>
+
+    <UMarquee
+      ref="marquee"
+      :repeat="3"
+      :ui="{ root: '[--gap:--spacing(28)] [--duration:30s]' }"
+    >
+      <span
+       <-- l
+        v-for="(item, index) in items"
+        :key="index"
+        class="shrink-0 cursor-default font-display text-[28px] font-extrabold tracking-[.12em] whitespace-nowrap text-white/80 transition-colors duration-300 hover:text-cyan"
+      >
+        <img
+          v-if="item.logo"
+          :src="item.logo"
+          :alt="item.name"
+          loading="lazy"
+          class="h-8 w-auto"
+        >
+        <template v-else>{{ item.name }}</template>
+      </span>
+    </UMarquee>
+  </section>
+</template>
+
