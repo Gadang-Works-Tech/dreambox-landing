@@ -13,13 +13,13 @@ const visible = ref(false)
 const words = computed(() => props.title.trim().split(' '))
 
 const { stop } = useIntersectionObserver(root, ([entry]) => {
-    // check if root dom elements are intersecting with the viewport
-    if (entry?.isIntersecting) {
-        visible.value = true
-        // stop once animation has triggered
-        stop()
-    }
-}, { threshold: 0.15 }) // triggered when at least 15% of element is visible 
+  // check if root dom elements are intersecting with the viewport
+  if (entry?.isIntersecting) {
+    visible.value = true
+    // stop once animation has triggered
+    stop()
+  }
+}, { threshold: 0.15 }) // triggered when at least 15% of element is visible
 </script>
 
 <template>
@@ -32,7 +32,7 @@ const { stop } = useIntersectionObserver(root, ([entry]) => {
       {{ eyebrow }}
     </p>
     <h2
-      :id="headingId" 
+      :id="headingId"
       class="font-display leading-[.98] font-extrabold tracking-[.05em] uppercase"
       :class="size === 'lg'
         ? 'mb-14 text-[clamp(44px,6.4vw,96px)]'
@@ -50,4 +50,3 @@ const { stop } = useIntersectionObserver(root, ([entry]) => {
     </h2>
   </div>
 </template>
-
