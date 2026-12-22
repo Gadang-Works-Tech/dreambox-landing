@@ -51,5 +51,12 @@ export default defineNuxtConfig({
     routes: [
       '/'
     ]
-  }
+  },
+
+  components: [
+    {
+      path: '~/components',
+      pathPrefix: false
+    }
+  ]
 })
