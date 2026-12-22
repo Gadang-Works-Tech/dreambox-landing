@@ -8,6 +8,13 @@ export default defineNuxtConfig({
     'motion-v/nuxt'
   ],
 
+  components: [
+    {
+      path: '~/components',
+      pathPrefix: false
+    }
+  ],
+
   devtools: {
     enabled: true
   },
@@ -51,12 +58,5 @@ export default defineNuxtConfig({
     routes: [
       '/'
     ]
-  },
-
-  components: [
-    {
-      path: '~/components',
-      pathPrefix: false
-    }
-  ]
+  }
 })
