@@ -2,8 +2,8 @@ export default defineAppConfig({
   brand: {
     name: 'DreamBox Vision',
     logo: '/images/logo.png',
-    logoWidth: 34,  
-    logoHeight: 34   
+    logoWidth: 34,
+    logoHeight: 34
   },
   ui: {
     colors: {
