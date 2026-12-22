@@ -7,4 +7,9 @@ const props = withDefaults(defineProps<{
 }>(), {
   size: 'lg'
 })
+
+const root = useTemplateRef<HTMLElement>('root')
+const visible = ref(false)
+const words = computed(() => props.title.trim().split(' '))
+
 </script>
