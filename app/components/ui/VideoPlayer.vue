@@ -20,4 +20,10 @@ function toggle() {
     videoElement.pause()
   }
 }
+
+// calculate percentage of video play progress
+function onTimeUpdate() {
+  const videoElement = video.value
+  if (videoElement?.duration) progress.value = videoElement.currentTime / videoElement.duration
+}
 </script>
