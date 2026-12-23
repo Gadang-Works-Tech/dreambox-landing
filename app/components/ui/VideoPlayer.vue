@@ -54,5 +54,14 @@ useIntersectionObserver(video, ([entry]) => {
     />
 
     <span class="absolute top-2.5 left-3 z-2 text-[10px] tracking-[.14em] text-neutral-200 uppercase [text-shadow:0_1px_6px_#000]">{{ hud }}</span>
+
+    <!-- hide play button when video is playing -->
+    <span
+      class="absolute inset-0 grid place-items-center bg-linear-to-b from-transparent to-black/65 transition duration-300 group-data-playing:pointer-events-none group-data-playing:opacity-0"
+    >
+      <span class="grid size-[70px] place-items-center rounded-full border border-brcyan bg-brcyan/10 transition duration-200 group-hover:bg-brcyan group-hover:shadow-[0_0_40px_#00ffff88]">
+        <span class="ml-1.25 border-y-[9px] border-l-[15px] border-y-transparent border-l-white group-hover:border-l-black" />
+      </span>
+    </span>
   </button>
 </template>
