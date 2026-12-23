@@ -26,4 +26,9 @@ function onTimeUpdate() {
   const videoElement = video.value
   if (videoElement?.duration) progress.value = videoElement.currentTime / videoElement.duration
 }
+
+// pause video when less than 20% of video element is visible 
+useIntersectionObserver(video, ([entry]) => {
+  if (entry && !entry.isIntersecting) video.value?.pause()
+}, { threshold: 0.2 })
 </script>
