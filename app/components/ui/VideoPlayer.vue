@@ -63,5 +63,11 @@ useIntersectionObserver(video, ([entry]) => {
         <span class="ml-1.25 border-y-[9px] border-l-[15px] border-y-transparent border-l-white group-hover:border-l-black" />
       </span>
     </span>
+
+    <!-- playback progress bar at the bottom -->
+    <span
+      class="absolute bottom-0 left-0 z-2 h-[3px] w-full origin-left bg-brcyan"
+      :style="{ transform: `scaleX(${progress})` }"
+    />
   </button>
 </template>
