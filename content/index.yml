@@ -33,5 +33,6 @@ hero:
   figure:
     base: /images/hero/person.png
     vr: /images/hero/person-vr.png
+    alt: Person wearing VR headset
     width: 800
     height: 1040
