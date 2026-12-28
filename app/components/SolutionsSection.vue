@@ -32,4 +32,8 @@ function updateOffsets() {
   })
 }
 
+useEventListener('scroll', updateOffsets, { passive: true })
+useEventListener('resize', updateOffsets, { passive: true })
+onMounted(updateOffsets)
+watch(reducedMotion, updateOffsets)
 </script>
