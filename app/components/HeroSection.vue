@@ -66,39 +66,46 @@ useEventListener('resize', updateProgress, { passive: true })
 onMounted(updateProgress)
 // keep track of user's setting for motion and calls updateProgress for every changes
 watch(reducedMotion, updateProgress)
-
 </script>
 
 <template>
-  <section 
-  id="hero" 
-  ref="root" 
-  aria-labelledby="hero-heading" 
-  :data-vr="vrOn ? '' : undefined" 
-  style="--p: 0"
-  class="group relative isolate h-svh overflow-hidden [--wm:min(27vw,48vh)]"
+  <section
+    id="hero"
+    ref="root"
+    aria-labelledby="hero-heading"
+    :data-vr="vrOn ? '' : undefined"
+    style="--p: 0"
+    class="group relative isolate h-svh overflow-hidden [--wm:min(27vw,48vh)]"
   >
-    <h1 id="hero-heading" class="sr-only">
+    <h1
+      id="hero-heading"
+      class="sr-only"
+    >
       {{ heading }}
     </h1>
 
     <!-- Glow -->
-    <div aria-hidden="true"
-      class="absolute top-[56%] left-1/2 -z-20 size-[62vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,#e11d2e55,transparent_65%)] opacity-60 blur-[30px] transition duration-700 group-data-vr:scale-125 group-data-vr:bg-[radial-gradient(circle,#e11d2e66,#00ffff2b_48%,transparent_68%)] group-data-vr:opacity-100" />
+    <div
+      aria-hidden="true"
+      class="absolute top-[56%] left-1/2 -z-20 size-[62vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,#e11d2e55,transparent_65%)] opacity-60 blur-[30px] transition duration-700 group-data-vr:scale-125 group-data-vr:bg-[radial-gradient(circle,#e11d2e66,#00ffff2b_48%,transparent_68%)] group-data-vr:opacity-100"
+    />
 
     <!-- DREAM / BOX wordmark -->
-    <div aria-hidden="true"
-      class="pointer-events-none absolute top-[56%] left-1/2 -z-10 -translate-x-1/2 -translate-y-1/2 font-display text-[length:var(--wm)] leading-[.8] font-black whitespace-nowrap select-none">
-      
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute top-[56%] left-1/2 -z-10 -translate-x-1/2 -translate-y-1/2 font-display text-[length:var(--wm)] leading-[.8] font-black whitespace-nowrap select-none"
+    >
       <!-- includes group-data-vr to check the vr mode is active or not for text glowing effect -->
-      <!-- --p reads scrolling progress and text slides to left/right the text as user scroll down-->
+      <!-- --p reads scrolling progress and text slides to left/right the text as user scroll down -->
       <span
-        class="inline-block translate-x-[calc(var(--p)*-30vw)] text-transparent will-change-transform [-webkit-text-stroke:1.5px_#fff] [filter:drop-shadow(0_0_6px_#ffffff66)] transition-[filter] duration-500 group-data-vr:[filter:drop-shadow(0_0_4px_#ffffffe6)_drop-shadow(0_0_22px_#00ffff88)]">
+        class="inline-block translate-x-[calc(var(--p)*-30vw)] text-transparent will-change-transform [-webkit-text-stroke:1.5px_#fff] [filter:drop-shadow(0_0_6px_#ffffff66)] transition-[filter] duration-500 group-data-vr:[filter:drop-shadow(0_0_4px_#ffffffe6)_drop-shadow(0_0_22px_#00ffff88)]"
+      >
         {{ wordmark.outline }}
       </span>
 
       <span
-        class="inline-block translate-x-[calc(var(--p)*30vw)] text-brand will-change-transform transition-[color,text-shadow] duration-500 group-data-vr:text-white group-data-vr:[text-shadow:0_0_12px_#fff,0_0_40px_#00ffffcc,0_0_90px_#00ffff80]">
+        class="inline-block translate-x-[calc(var(--p)*30vw)] text-brand will-change-transform transition-[color,text-shadow] duration-500 group-data-vr:text-white group-data-vr:[text-shadow:0_0_12px_#fff,0_0_40px_#00ffffcc,0_0_90px_#00ffff80]"
+      >
         {{ wordmark.solid }}
       </span>
     </div>
@@ -107,7 +114,10 @@ watch(reducedMotion, updateProgress)
     <div class="pointer-events-none absolute inset-x-[3.7vw] top-[65px] bottom-[calc(44%+var(--wm)*.3+2vh)] z-3 flex items-end justify-between gap-6">
       <div class="hero-fade max-w-[280px] max-[860px]:max-w-[44vw]">
         <p class="text-sm leading-normal font-bold tracking-[.04em] uppercase max-[860px]:text-xs">
-          <template v-for="(line, i) in left.lines" :key="line">
+          <template
+            v-for="(line, i) in left.lines"
+            :key="line"
+          >
             <br v-if="i">{{ line }}
           </template>
         </p>
@@ -118,7 +128,10 @@ watch(reducedMotion, updateProgress)
 
       <div class="hero-fade max-w-[280px] text-right max-[860px]:max-w-[44vw]">
         <p class="text-sm leading-normal font-bold tracking-[.04em] uppercase max-[860px]:text-xs">
-          <template v-for="(line, i) in right.lines" :key="line">
+          <template
+            v-for="(line, i) in right.lines"
+            :key="line"
+          >
             <br v-if="i">{{ line }}
           </template>
         </p>
@@ -154,7 +167,7 @@ watch(reducedMotion, updateProgress)
         <img
           v-if="figure.vr"
           :src="figure.vr"
-          alt=""
+          :alt="figure.alt"
           aria-hidden="true"
           :width="figure.width"
           :height="figure.height"
@@ -166,7 +179,7 @@ watch(reducedMotion, updateProgress)
       <!-- cyan scan line that sweeps down when the headset goes on -->
       <div
         aria-hidden="true"
-        class="pointer-events-none absolute inset-x-[-5%] top-0 h-0.5 bg-linear-to-r from-transparent via-cyan to-transparent opacity-0 shadow-[0_0_18px_var(--color-cyan)] group-data-vr:animate-sweep"
+        class="pointer-events-none absolute inset-x-[-5%] top-0 h-0.5 bg-linear-to-r from-transparent via-brcyan to-transparent opacity-0 shadow-[0_0_18px_var(--color-brcyan)] group-data-vr:animate-sweep"
       />
     </div>
 
@@ -177,14 +190,14 @@ watch(reducedMotion, updateProgress)
       </AppCtaButton>
       <NuxtLink
         :to="secondaryCta.to"
-        class="mt-3.5 block text-xs text-[#ddd] transition-colors duration-200 hover:text-cyan focus-visible:text-cyan focus-visible:outline-none"
+        class="mt-3.5 block text-xs text-neutral-300 transition-colors duration-200 hover:text-brcyan focus-visible:text-brcyan focus-visible:outline-none"
       >
         {{ secondaryCta.label }}
       </NuxtLink>
     </div>
 
     <div class="absolute right-[3.7vw] bottom-[5vh] z-3 hero-fade text-[11px] leading-[1.9] tracking-[.14em] text-toned uppercase">
-      <i class="mb-1 block size-1.5 animate-blink rounded-full bg-primary group-data-vr:bg-cyan motion-reduce:animate-none" />
+      <i class="mb-1 block size-1.5 animate-blink rounded-full bg-primary group-data-vr:bg-brcyan motion-reduce:animate-none" />
       <b class="block font-medium text-white">{{ status.label }}</b>
       {{ status.description }}
     </div>
@@ -195,6 +208,5 @@ watch(reducedMotion, updateProgress)
     >
       {{ hint }}
     </p>
-
   </section>
 </template>
