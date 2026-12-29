@@ -23,43 +23,14 @@ export const collections = {
         headline: z.string().optional(),
         links: z.array(createLinkSchema())
       }),
-      terminal: z.object({
-        lines: z.array(z.object({
-          segments: z.array(z.object({
-            text: z.string(),
-            style: z.string()
-          }))
-        }))
-      }),
-      logos: z.object({
+      industries: z.object({
+        eyebrow: z.string().nonempty(),
         title: z.string().nonempty(),
-        items: z.array(z.string())
-      }),
-      features: z.object({
-        headline: z.string().optional(),
-        title: z.string().nonempty(),
-        description: z.string().nonempty(),
         items: z.array(z.object({
-          icon: z.string(),
           title: z.string().nonempty(),
-          description: z.string().nonempty()
+          description: z.string().nonempty(),
+          image: z.string().optional()
         }))
-      }),
-      metrics: z.object({
-        headline: z.string().optional(),
-        title: z.string().nonempty(),
-        description: z.string().nonempty(),
-        items: z.array(z.object({
-          value: z.string().nonempty(),
-          label: z.string().nonempty(),
-          class: z.string().nonempty()
-        }))
-      }),
-      cta: z.object({
-        title: z.string().nonempty(),
-        description: z.string().nonempty(),
-        command: z.string().nonempty(),
-        links: z.array(createLinkSchema())
       })
     })
   })
