@@ -68,3 +68,19 @@ html {
     view-timeline: --industries; /* tracks the section's progress through the viewport */
   }
 }
+
+@utility industries-pin {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2.75rem;
+  padding-block: 6rem;
+
+  @supports (animation-timeline: scroll()) {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+    padding-block: 2.5rem 0;
+  }
+}
