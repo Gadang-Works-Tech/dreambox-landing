@@ -54,10 +54,8 @@ html {
 
 /* set movement for the progress bar */
 @keyframes industries-progress {
-  to {
-    from { transform: scaleX(0.2) };
-    to { transform: scaleX(1.0) };
-  }
+  from { transform: scaleX(0.2); }
+  to { transform: scaleX(1); }
 }
 
 @utility industries-section {
