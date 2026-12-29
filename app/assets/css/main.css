@@ -84,3 +84,21 @@ html {
     padding-block: 2.5rem 0;
   }
 }
+
+@utility industries-cards {
+  display: flex;
+  gap: 2.4vw;
+  padding-inline: 3.7vw;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+
+  @supports (animation-timeline: scroll()) {
+    width: max-content;
+    overflow: visible;
+    scroll-snap-type: none;
+    will-change: transform;
+    animation: industries-slide linear both;
+    animation-timeline: --industries;
+    animation-range: contain; /* runs only while the section is pinned */
+  }
+}
