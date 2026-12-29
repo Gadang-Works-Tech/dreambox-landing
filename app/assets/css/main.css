@@ -100,3 +100,14 @@ html {
     animation-range: contain; /* runs only while the section is pinned */
   }
 }
+
+@utility industries-bar {
+  display: none;
+
+  @supports (animation-timeline: scroll()) {
+    display: block;
+    animation: industries-progress linear both;
+    animation-timeline: --industries;
+    animation-range: contain; /* runs only while the section is pinned */
+  }
+}
