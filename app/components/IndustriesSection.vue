@@ -5,7 +5,7 @@ interface IndustryItem {
   image?: string
 }
 
-const props = defineProps<{
+defineProps<{
   eyebrow: string
   title: string
   items: IndustryItem[]
@@ -21,7 +21,7 @@ useIntersectionObserver(cards, (entries) => {
       activeIndex.value = Number((entry.target as HTMLElement).dataset.index)
     }
   })
-}, { rootMargin: '0px -49% 0px -49%' }) 
+}, { rootMargin: '0px -49% 0px -49%' })
 </script>
 
 <template>
@@ -38,7 +38,7 @@ useIntersectionObserver(cards, (entries) => {
           size="md"
         />
       </div>
-      
+
       <ul class="industries-cards">
         <li
           v-for="(item, index) in items"
