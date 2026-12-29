@@ -59,3 +59,12 @@ html {
     to { transform: scaleX(1.0) };
   }
 }
+
+@utility industries-section {
+  position: relative;
+
+  @supports (animation-timeline: scroll()) {
+    height: 260vh;
+    view-timeline: --industries; /* tracks the section's progress through the viewport */
+  }
+}
