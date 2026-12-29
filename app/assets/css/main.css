@@ -44,3 +44,18 @@ html {
 :root {
   --ui-header-height: 65px;
 }
+
+/* set horizontal movement of the cards*/
+@keyframes industries-slide {
+  to {
+    transform: translateX(calc(100vw - 100%));
+  }
+}
+
+/* set movement for the progress bar */
+@keyframes industries-progress {
+  to {
+    from { transform: scaleX(0.2) };
+    to { transform: scaleX(1.0) };
+  }
+}
