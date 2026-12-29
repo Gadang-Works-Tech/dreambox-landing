@@ -1,4 +1,4 @@
-<script setup lang="ts" >
+<script setup lang="ts">
 interface IndustryItem {
   title: string
   description: string
@@ -10,4 +10,7 @@ const props = defineProps<{
   title: string
   items: IndustryItem[]
 }>()
+
+const cards = useTemplateRef<HTMLElement[]>('cards')
+const activeIndex = ref(0)
 </script>
